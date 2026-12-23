@@ -1,5 +1,7 @@
 import bcrypt from "bcrypt"
 import User from "../../models/User"
+import jwt from 'jsonwebtoken'
+import { env } from "../../config/env"
 
 
 export const registerService = async (name : string, email : string, password : string) => {
@@ -26,9 +28,29 @@ export const registerService = async (name : string, email : string, password : 
 
 export const loginService = async (email : string, password : string) => {
     // Cek Apakah Email Ada Atau Tidak
-    const existingEmail = await User.findOne({email});
+    const user = await User.findOne({email}).select("+password");
+    if(!user) {
+        throw new Error("User Tidak Di Temukan, Masukkan Email Yang Benar");
+    }
+    // Cocokan Passwrd
+    const isMatchPassword = await bcrypt.compare(password, user.password)
+    if(!isMatchPassword) {
+        throw new Error("Password Salah, Silahkan Masukkan Password Yang Benar")
+    }
 
-    if(!existingEmail) {
-        throw new Error("Email Tidak Di Temukan, Masukkan Email Yang Benar");
+    // Create Token
+    const token = await jwt.sign({id : user.id}, env.JWT_SECRET, {
+        expiresIn : "2d"
+    })
+
+
+    return {
+        token,
+        user : {
+            id : user.id,
+            name : user.name,
+            email : user.email,
+            role : user.role
+        }
     }
 }
