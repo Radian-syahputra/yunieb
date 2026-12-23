@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "es2024",        // versi JavaScript hasil build
+    "module": "nodenext",      // ikuti aturan modul Node.js
+    "rootDir": "./src",        // lokasi kode TypeScript
+    "outDir": "./dist",        // lokasi hasil build
+    "strict": true,            // pemeriksaan tipe yang ketat
+    "types": ["node"],         // kenali fitur bawaan Node.js
+    "skipLibCheck": true       // lewati pemeriksaan tipe milik library
+  },
+  "include": ["src"]           // hanya periksa folder src
+}
