@@ -1,5 +1,6 @@
 // ambil varibel wajib ada, dan hentikan kalau kosong
 
+
 const getEnv = (key : string) : string => {
     const value = process.env[key];
     if (!value) {
