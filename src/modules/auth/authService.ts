@@ -22,3 +22,13 @@ export const registerService = async (name : string, email : string, password : 
         role : newUser.role
     }
 }
+
+
+export const loginService = async (email : string, password : string) => {
+    // Cek Apakah Email Ada Atau Tidak
+    const existingEmail = await User.findOne({email});
+
+    if(!existingEmail) {
+        throw new Error("Email Tidak Di Temukan, Masukkan Email Yang Benar");
+    }
+}
