@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { successResponse, errorResponse } from "../../util/response";
-import { registerService } from "./authService";
+import { registerService, loginService } from "./authService";
 
 
 export const registerController = async (req : Request, res : Response) => {
@@ -14,3 +14,24 @@ export const registerController = async (req : Request, res : Response) => {
         return errorResponse(res, error.message)
     }
 }
+
+export const loginController = async (req : Request, res : Response) => {
+    try {
+       const {email, password}  = req.body
+       const {user, token} = await loginService(email, password);
+
+    //    Simpan Token Di cookie
+    res.cookie('token', token, {
+        httpOnly : true,
+        secure : process.env.NODE_ENV === 'production',
+        sameSite : 'lax',
+        maxAge : 2 * 60 * 60 * 1000
+    })
+
+    return successResponse(res, "Login Berhasil", user)
+    } catch (error : any) {
+        return errorResponse(res, error.message)
+    }
+}
+
+
