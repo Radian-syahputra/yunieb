@@ -1,6 +1,7 @@
 import express, {Request, Response} from 'express';
 import authRouter from '../src/modules/auth/authRouter'
 import {connectDB} from './config/db'
+import cookieParser from 'cookie-parser';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -8,6 +9,7 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser())
 
 // Router API
 app.use("/api/auth", authRouter)
