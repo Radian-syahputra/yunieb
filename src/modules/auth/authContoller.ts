@@ -35,3 +35,16 @@ export const loginController = async (req : Request, res : Response) => {
 }
 
 
+export const logoutController = async (req : Request, res : Response) => {
+    try {
+        res.clearCookie('token', {
+            httpOnly : true,
+            secure : process.env.NODE_ENV === "production",
+            sameSite : 'lax'
+        })
+
+        return successResponse(res, "Berhasil Logout")
+    } catch (error : any) {
+        return errorResponse(res, error.message)
+    }
+}
