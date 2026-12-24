@@ -1,7 +1,8 @@
 import express from 'express'
 import { validateRequest } from '../../middleware/validate'
 import { loginSchema, registerSchema } from './authValidation'
-import { loginController, logoutController, registerController } from './authContoller'
+import { getProfileController, loginController, logoutController, registerController } from './authContoller'
+import { authenticate } from '../../middleware/auth'
 
 
 const router = express.Router()
@@ -9,5 +10,6 @@ const router = express.Router()
 router.post("/register", validateRequest(registerSchema), registerController)
 router.post('/login', validateRequest(loginSchema), loginController)
 router.post('/logout', logoutController)
+router.get('/profile', authenticate, getProfileController)
 
 export default router

@@ -54,3 +54,18 @@ export const loginService = async (email : string, password : string) => {
         }
     }
 }
+
+export const getProfileService = async (userId : string) => {
+    // Cari User Berdasarkan Id
+    const user = await User.findById(userId)
+    if(!user) {
+        throw new Error("User Tidak Di Temukan");
+    }
+
+    return {
+        id : user.id,
+        name : user.name,
+        email : user.email,
+        role : user.role
+    }
+}

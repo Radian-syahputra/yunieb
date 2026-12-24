@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { successResponse, errorResponse } from "../../util/response";
-import { registerService, loginService } from "./authService";
+import { registerService, loginService, getProfileService } from "./authService";
 
 
 export const registerController = async (req : Request, res : Response) => {
@@ -46,5 +46,15 @@ export const logoutController = async (req : Request, res : Response) => {
         return successResponse(res, "Berhasil Logout")
     } catch (error : any) {
         return errorResponse(res, error.message)
+    }
+}
+
+export const getProfileController = async (req : Request, res : Response) => {
+    try {
+        const user = await getProfileService(req.user!.id)
+
+        return successResponse(res, "User Berhasil Didapatkan", user)
+    } catch (error : any) {
+        return errorResponse(res, error.message, 404)
     }
 }
