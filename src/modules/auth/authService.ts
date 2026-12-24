@@ -2,6 +2,7 @@ import bcrypt from "bcrypt"
 import User from "../../models/User"
 import jwt from 'jsonwebtoken'
 import { env } from "../../config/env"
+import { isValidObjectId } from "mongoose"
 
 
 export const registerService = async (name : string, email : string, password : string) => {
@@ -67,5 +68,13 @@ export const getProfileService = async (userId : string) => {
         name : user.name,
         email : user.email,
         role : user.role
+    }
+}
+
+
+export const updateRoleService = async (userId : string, role : "USER" | "ADMIN") => {
+    // id dari URL harus berupa ObjectId
+    if(!isValidObjectId(userId)) {
+        throw new Error("ID User Tidak Valid")
     }
 }
