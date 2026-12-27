@@ -1,5 +1,5 @@
 import express, {Request, Response} from 'express';
-import authRouter from '../src/modules/auth/authRouter'
+import authRouter from './modules/auth/authRouter'
 import {connectDB} from './config/db'
 import cookieParser from 'cookie-parser';
 
@@ -14,7 +14,7 @@ app.use(cookieParser())
 // Router API
 app.use("/api/auth", authRouter)
 
-app.get('/', (req : Request, res : Response) => {
+app.get('/', (_: Request, res : Response) => {
     res.status(200).json({message: 'Server Berjalan'});
 });
 
