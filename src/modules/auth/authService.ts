@@ -29,15 +29,16 @@ export const registerService = async (name : string, email : string, password : 
 
 
 export const loginService = async (email : string, password : string) => {
+    const invalidMessage = "Email Atau Password Salah"
     // Cek Apakah Email Ada Atau Tidak
     const user = await User.findOne({email}).select("+password");
     if(!user) {
-        throw new Error("User Tidak Di Temukan, Masukkan Email Yang Benar");
+        throw new Error(invalidMessage);
     }
     // Cocokan Passwrd
     const isMatchPassword = await bcrypt.compare(password, user.password)
     if(!isMatchPassword) {
-        throw new Error("Password Salah, Silahkan Masukkan Password Yang Benar")
+        throw new Error(invalidMessage)
     }
 
     // Create Token
