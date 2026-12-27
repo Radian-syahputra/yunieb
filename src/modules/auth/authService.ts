@@ -3,6 +3,7 @@ import User from "../../models/User"
 import jwt from 'jsonwebtoken'
 import { env } from "../../config/env"
 import { isValidObjectId } from "mongoose"
+import {AUTH_DURATION_SECONDS} from "../../config/auth"
 
 
 export const registerService = async (name : string, email : string, password : string) => {
@@ -41,7 +42,7 @@ export const loginService = async (email : string, password : string) => {
 
     // Create Token
     const token = await jwt.sign({id : user.id}, env.JWT_SECRET, {
-        expiresIn : "2d"
+        expiresIn : AUTH_DURATION_SECONDS
     })
 
 

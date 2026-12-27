@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { successResponse, errorResponse } from "../../util/response";
 import { registerService, loginService, getProfileService } from "./authService";
+import { AUTH_DURATION_SECONDS } from "../../config/auth";
 
 
 export const registerController = async (req : Request, res : Response) => {
@@ -25,7 +26,7 @@ export const loginController = async (req : Request, res : Response) => {
         httpOnly : true,
         secure : process.env.NODE_ENV === 'production',
         sameSite : 'lax',
-        maxAge : 2 * 60 * 60 * 1000
+        maxAge : AUTH_DURATION_SECONDS
     })
 
     return successResponse(res, "Login Berhasil", user)
