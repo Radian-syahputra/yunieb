@@ -1,7 +1,7 @@
 import express from 'express'
 import { validateRequest } from '../../middleware/validate'
 import { loginSchema, registerSchema } from './authValidation'
-import { getProfileController, loginController, logoutController, registerController } from './authContoller'
+import { getProfileController, loginController, logoutController, registerController } from './authController'
 import { authenticate } from '../../middleware/auth'
 
 

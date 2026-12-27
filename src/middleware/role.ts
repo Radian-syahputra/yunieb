@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import { errorResponse } from "../util/response";
 
 
-export const auhtorize = (...roles : Array<"USER" | "ADMIN">) => {
+export const authorize = (...roles : Array<"USER" | "ADMIN">) => {
     return (req : Request, res : Response, next : NextFunction) => {
         // Cek apakah user sudah login atau belum
         if(!req.user) {
