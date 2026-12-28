@@ -2,6 +2,7 @@ import express, {Request, Response} from 'express';
 import authRouter from './modules/auth/authRouter'
 import {connectDB} from './config/db'
 import cookieParser from 'cookie-parser';
+import { errorHandler } from './middleware/errorHandler';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,6 +18,8 @@ app.use("/api/auth", authRouter)
 app.get('/', (_: Request, res : Response) => {
     res.status(200).json({message: 'Server Berjalan'});
 });
+
+app.use(errorHandler)
 
 const startServer = async () => {
     await connectDB();
