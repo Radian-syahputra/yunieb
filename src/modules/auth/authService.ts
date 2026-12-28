@@ -4,13 +4,14 @@ import jwt from 'jsonwebtoken'
 import { env } from "../../config/env"
 import { isValidObjectId } from "mongoose"
 import {AUTH_DURATION_SECONDS} from "../../config/auth"
+import { AppError } from "../../util/appError"
 
 
 export const registerService = async (name : string, email : string, password : string) => {
     // Cek Email Apakah Sudah Ada Atau Belum
     const existEmail = await User.findOne({email});
     if (existEmail) {
-        throw new Error("Email Sudah Terdaftar")
+        throw new AppError("Email Sudah Terdaftar", 409)
     }
 
     // Hash Password
@@ -33,16 +34,16 @@ export const loginService = async (email : string, password : string) => {
     // Cek Apakah Email Ada Atau Tidak
     const user = await User.findOne({email}).select("+password");
     if(!user) {
-        throw new Error(invalidMessage);
+        throw new AppError(invalidMessage, 401);
     }
     // Cocokan Passwrd
     const isMatchPassword = await bcrypt.compare(password, user.password)
     if(!isMatchPassword) {
-        throw new Error(invalidMessage)
+        throw new AppError(invalidMessage, 401)
     }
 
     // Create Token
-    const token = await jwt.sign({id : user.id}, env.JWT_SECRET, {
+    const token = jwt.sign({id : user.id}, env.JWT_SECRET, {
         expiresIn : AUTH_DURATION_SECONDS
     })
 
@@ -62,7 +63,7 @@ export const getProfileService = async (userId : string) => {
     // Cari User Berdasarkan Id
     const user = await User.findById(userId)
     if(!user) {
-        throw new Error("User Tidak Di Temukan");
+        throw new AppError("User Tidak Di Temukan", 404);
     }
 
     return {
@@ -77,6 +78,6 @@ export const getProfileService = async (userId : string) => {
 export const updateRoleService = async (userId : string, role : "USER" | "ADMIN") => {
     // id dari URL harus berupa ObjectId
     if(!isValidObjectId(userId)) {
-        throw new Error("ID User Tidak Valid")
+        throw new AppError("ID User Tidak Valid", 400)
     }
 }
