@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { successResponse } from "../../util/response";
-import { registerService, loginService, getProfileService } from "./authService";
+import { registerService, loginService, getProfileService, updateRoleService } from "./authService";
 import { AUTH_DURATION_SECONDS } from "../../config/auth";
 
 
@@ -40,4 +40,14 @@ export const getProfileController = async (req : Request, res : Response) => {
     const user = await getProfileService(req.user!.id)
 
     return successResponse(res, "User Berhasil Didapatkan", user)
+}
+
+
+export const updateRoleController = async (req : Request, res : Response) => {
+  const {role} = req.body
+  const userId = req.params?.id as string
+
+  const user = await updateRoleService(userId, role, req.user!.id)
+
+  return successResponse(res, "Role Berhasil Di Ubah", user)
 }

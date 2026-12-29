@@ -75,9 +75,31 @@ export const getProfileService = async (userId : string) => {
 }
 
 
-export const updateRoleService = async (userId : string, role : "USER" | "ADMIN") => {
+export const updateRoleService = async (userId : string, role : "USER" | "ADMIN", adminId : string) => {
     // id dari URL harus berupa ObjectId
     if(!isValidObjectId(userId)) {
         throw new AppError("ID User Tidak Valid", 400)
+    }
+
+    // Mencari Akun Berdasrkan ObjectId
+    const user = await User.findById(userId)
+    if(!user) {
+      throw new AppError("User Tidak Di Temukan", 404);
+    }
+      
+    // Admin Tidak Boleh Menurunkan Role Sendiri
+    if (user.id === adminId && user.role !== 'ADMIN') {
+      throw new AppError("Anda Tidak Bisa Mengubah Role Anda Sendiri", 403)
+    }
+
+    // Mengupdate Role
+    user.role = role
+    user.save()
+
+    return {
+      id : user.id,
+      name : user.name,
+      email : user.email,
+      role : user.role
     }
 }
