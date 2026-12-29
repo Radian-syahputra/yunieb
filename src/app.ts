@@ -1,5 +1,6 @@
 import express, {Request, Response} from 'express';
 import authRouter from './modules/auth/authRouter'
+import categoryRouter from "./modules/category/categoryRouter"
 import {connectDB} from './config/db'
 import cookieParser from 'cookie-parser';
 import { errorHandler } from './middleware/errorHandler';
@@ -14,6 +15,7 @@ app.use(cookieParser())
 
 // Router API
 app.use("/api/auth", authRouter)
+app.use("/api/categories", categoryRouter)
 
 app.get('/', (_: Request, res : Response) => {
     res.status(200).json({message: 'Server Berjalan'});
