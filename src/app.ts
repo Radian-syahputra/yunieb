@@ -1,6 +1,7 @@
 import express, {Request, Response} from 'express';
 import authRouter from './modules/auth/authRouter'
 import categoryRouter from "./modules/category/categoryRouter"
+import postRouter from "./modules/post/postRouter"
 import {connectDB} from './config/db'
 import cookieParser from 'cookie-parser';
 import { errorHandler } from './middleware/errorHandler';
@@ -9,13 +10,14 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
-app.use(express.json());
+app.use(express.json({limit : "3mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser())
 
 // Router API
 app.use("/api/auth", authRouter)
 app.use("/api/categories", categoryRouter)
+app.use("/api/posts", postRouter)
 
 app.get('/', (_: Request, res : Response) => {
     res.status(200).json({message: 'Server Berjalan'});

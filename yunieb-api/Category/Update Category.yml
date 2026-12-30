@@ -1,0 +1,23 @@
+info:
+  name: Update Category
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: http://localhost:3000/api/categories/6b334e9e906693e3c30347bd
+  body:
+    type: json
+    data: |-
+      {
+        "name" : "Kalkulus",
+        "semester" : 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

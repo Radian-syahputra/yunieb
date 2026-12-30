@@ -1,17 +1,17 @@
 info:
-  name: Update Category
+  name: Create Category
   type: http
-  seq: 4
+  seq: 2
 
 http:
-  method: PUT
-  url: http://localhost:3000/api/categories/6b334e9e906693e3c30347bd
+  method: POST
+  url: http://localhost:3000/api/categories
   body:
     type: json
     data: |-
       {
-        "name" : "Kalkulus",
-        "semester" : 1
+        "name" : "Data Structur And Algorithm",
+        "semester" : 2
       }
   auth: inherit
 

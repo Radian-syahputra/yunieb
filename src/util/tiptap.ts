@@ -3,7 +3,7 @@
 export const extractTeks = (node : any) : string => {
   if (node?.type === 'hardBreak') return " ";
   if (typeof node?.text === "string") return node.text;
-  if (Array.isArray(node?.content)) return ""
+  if (!Array.isArray(node?.content)) return ""
 
   // Potongan Text dalam satu baris di sambung, antar blog dikasi spasi
   const isInline = node.content.some((child : any) => typeof child?.text  === "string")
