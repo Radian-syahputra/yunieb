@@ -34,3 +34,27 @@ export const createPostService = async (data : PostInput, authorId : string) => 
 
   return post
 }
+
+
+export const getPostsService = async (isAdmin : boolean) => {
+  const filter = isAdmin ? {} : {status : "published" as const}
+
+  const posts = await Post.find(filter).select("-content -contentText").populate("category", "name semester").populate("author", "name").sort({
+    createdAt : -1
+  })
+
+  return posts
+}
+
+
+export const getPostBySlugService = async (slug : string, isAdmin : boolean) => {
+  const filter = isAdmin ? {slug} : {slug, status : "published" as const}
+
+  const post = await Post.findOne(filter).select("-contentText").populate("category", "name semester").populate("author", "name")
+  if (!post) {
+    throw new AppError("Blog Tidak Di Temukan", 404)
+  }
+
+  return post
+}
+

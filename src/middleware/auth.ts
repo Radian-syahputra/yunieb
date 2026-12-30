@@ -33,3 +33,28 @@ export const authenticate = async (req : Request, res : Response, next: NextFunc
 
     next()
 }
+
+
+export const optionalAuth = async (req : Request, _res : Response, next : NextFunction) => {
+  const token = req.cookies.token
+  if (!token) {
+    return next()
+  }
+
+  let decoded : {id : string}
+  try {
+    decoded = jwt.verify(token, env.JWT_SECRET) as {id : string}
+  } catch {
+    return next()
+  }
+
+  const user = await User.findById(decoded.id);
+  if (user) {
+    req.user = {
+      id : user.id,
+      role : user.role
+    }
+  }
+
+  next()
+}

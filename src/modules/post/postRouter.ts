@@ -1,14 +1,16 @@
 import express from "express";
 import { validateRequest } from "../../middleware/validate";
 import { postSchema } from "./postValidation";
-import { authenticate } from "../../middleware/auth";
+import { authenticate, optionalAuth } from "../../middleware/auth";
 import { authorize } from "../../middleware/role";
-import {createPostController} from "./postController"
+import {createPostController, getPostContorller, getPostBySlugController} from "./postController"
 
 
 const router = express.Router()
 
 router.post('/', authenticate, authorize('ADMIN'), validateRequest(postSchema), createPostController)
+router.get('/', optionalAuth,getPostContorller)
+router.get("/:slug", optionalAuth, getPostBySlugController)
 
 
-export default router
+export default router 
