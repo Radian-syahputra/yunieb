@@ -7,6 +7,9 @@ import { PostInput } from "./postValidation";
 import { isValidObjectId } from "mongoose";
 
 
+
+const escapeRegex = (text : string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+
 export const createSlug = async (title : string) => {
   const base = toSlug(title)
   let slug = base
@@ -37,11 +40,14 @@ export const createPostService = async (data : PostInput, authorId : string) => 
 }
 
 
-export const getPostsService = async (isAdmin : boolean) => {
-  const filter = isAdmin ? {} : {status : "published" as const}
+export const getPostsService = async (isAdmin : boolean, search : string) => {
+  const visibility = isAdmin ? {} : {status : "published" as const}
 
-  const posts = await Post.find(filter).select("-content -contentText").populate("category", "name semester").populate("author", "name").sort({
-    createdAt : -1
+  const keyword = new RegExp(escapeRegex(search), "i")
+  const matching = search ? {$or : [{title : keyword}, {tags : keyword}, {contentText : keyword}]} : {}
+
+  const posts = await Post.find({...visibility, ...matching}).select("-content -contentText").populate("category", "name semester").populate("author", "name").sort({
+    createdAt : -1, 
   })
 
   return posts
