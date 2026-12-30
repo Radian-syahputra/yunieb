@@ -1,0 +1,33 @@
+info:
+  name: Update Post
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: http://localhost:3000/api/posts/6b347b510ae083bfc9df888a
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Kalkulus Dasar Revisi",
+        "content": {
+          "type": "doc",
+          "content": [
+            { "type": "paragraph", "content": [{ "type": "text", "text": "Materi limit dan turunan." }] }
+          ]
+        },
+        "category": "6b334e9e906693e3c30347bd",
+        "tags": ["Kalkulus", "Limit"],
+        "status": "published",
+        "slug": "anjay",
+        "author": "abc"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

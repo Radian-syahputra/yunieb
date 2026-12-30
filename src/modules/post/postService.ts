@@ -4,6 +4,7 @@ import Category from "../../models/Category";
 import { toSlug } from "../../util/slug";
 import { extractTeks } from "../../util/tiptap";
 import { PostInput } from "./postValidation";
+import { isValidObjectId } from "mongoose";
 
 
 export const createSlug = async (title : string) => {
@@ -57,4 +58,39 @@ export const getPostBySlugService = async (slug : string, isAdmin : boolean) => 
 
   return post
 }
+
+
+export const checkPostId = (id : string) => {
+  if (!isValidObjectId(id)) {
+    throw new AppError("ID Blog Tidak Valid", 400)
+  }
+}
+
+export const updatePostService = async (id : string, data : PostInput) => {
+  checkPostId(id);
+
+  // Cek Kategori
+  const category = await Category.exists({_id : data.category})
+  if(!category) {
+    throw new AppError("Kategori Tidak Ditemukan", 404)
+  }
+
+  const newPost = await Post.findByIdAndUpdate(id, {...data, contentText : extractTeks(data.content)}, {returnDocument : 'after', runValidators : true})
+
+  if(!newPost) {
+    throw new AppError("Blog Tidak Di Temukan", 404)
+  }
+
+  return newPost
+}
+
+export const deletePostService = async (id : string) => {
+  checkPostId(id)
+
+  const post = await Post.findByIdAndDelete(id);
+  if(!post) {
+    throw new AppError("Blog Tidak Di Temukan", 404)
+  }
+}
+
 
