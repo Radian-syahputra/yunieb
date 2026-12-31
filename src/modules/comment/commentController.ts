@@ -1,6 +1,6 @@
 import {Request, Response} from "express"
 import { successResponse } from "../../util/response"
-import { createCommentService } from "./commentService"
+import { createCommentService, getCommentsService } from "./commentService"
 
 
 export const crateCommentController = async (req : Request, res : Response) => {
@@ -12,4 +12,10 @@ export const crateCommentController = async (req : Request, res : Response) => {
   return successResponse(res, "Komentar Berhasil Di buat", newComment, 201)
 }
 
+export const getCommentsController = async (req : Request, res : Response) => {
+  const postId = req.params.postId as string
+  const role = req.user?.role
+  const comments = await getCommentsService(postId, role === "ADMIN")
 
+  return successResponse(res, "Kometar Berhasil Di Dapatkan", comments)
+}
