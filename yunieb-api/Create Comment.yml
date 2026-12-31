@@ -1,0 +1,22 @@
+info:
+  name: Create Comment
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: http://localhost:3000/api/posts/6b348d8627eb5e2840dcec97/comments
+  body:
+    type: json
+    data: |-
+      {
+        "text" : "Keren Om"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

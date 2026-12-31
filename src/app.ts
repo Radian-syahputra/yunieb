@@ -1,8 +1,11 @@
 import express, {Request, Response} from 'express';
+
 import authRouter from './modules/auth/authRouter'
 import categoryRouter from "./modules/category/categoryRouter"
 import postRouter from "./modules/post/postRouter"
 import uploadRouter from "./modules/upload/uploadRouter"
+import commentRouter from "./modules/comment/commentRouter"
+
 import {connectDB} from './config/db'
 import cookieParser from 'cookie-parser';
 import { errorHandler } from './middleware/errorHandler';
@@ -20,6 +23,7 @@ app.use("/api/auth", authRouter)
 app.use("/api/categories", categoryRouter)
 app.use("/api/posts", postRouter)
 app.use("/api/uploads", uploadRouter)
+app.use("/api/posts/:postId/comments", commentRouter)
 
 app.get('/', (_req: Request, res : Response) => {
     res.status(200).json({message: 'Server Berjalan'});

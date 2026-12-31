@@ -14,7 +14,7 @@ const commentSchema = new Schema<CommentData>({
     required : true
   },
   user : {
-    types : Schema.Types.ObjectId,
+    type : Schema.Types.ObjectId,
     ref : "User",
     required : true
   },
