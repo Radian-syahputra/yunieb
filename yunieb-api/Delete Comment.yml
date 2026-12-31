@@ -1,0 +1,16 @@
+info:
+  name: Delete Comment
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: http://localhost:3000/api/posts/6b348d8627eb5e2840dcec97/comments/6b35f3b9334555e66525dc03
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

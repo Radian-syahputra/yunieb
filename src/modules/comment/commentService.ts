@@ -41,3 +41,26 @@ export const getCommentsService = async (postId : string, isAdmin : boolean) => 
     replies : comments.filter((reply) => String(reply.parent) === String(comment._id))
   }))
 }
+
+export const deleteCommentService = async (postId : string, commentId : string, userId : string, isAdmin : boolean) => {
+  if(!isValidObjectId(postId) || !isValidObjectId(commentId)) {
+    throw new AppError("ID Tidak Valid", 400)
+  }
+
+  // Cari Kometar 
+  const comment = await Comment.findOne({_id : commentId, post : postId})
+  if(!comment) {
+    throw new AppError("Komentar Tidak Di Temukan", 404)
+  }
+
+  // Hanya Pemilik dan Admin yang bisa hapus
+  if(!isAdmin && String(comment.user) !== userId) {
+    throw new AppError("Anda Tidak Bisa Menghapus Komentar Ini", 400)
+  }
+
+  // Balesan ikut Di hapus
+  await Comment.deleteMany({parent : comment._id})
+  await Comment.deleteOne()
+}
+
+
