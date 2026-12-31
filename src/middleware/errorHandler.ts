@@ -1,14 +1,20 @@
 import {Request, Response, NextFunction} from "express"
 import { AppError } from "../util/appError"
 import { errorResponse } from "../util/response"
-
-
+import multer from "multer" 
 
 export const errorHandler = (err : any, _ : Request, res : Response, next : NextFunction) => {
   if (res.headersSent) return next(err)
 
   if (err instanceof AppError) {
     return errorResponse(res, err.message, err.statusCode);
+  }
+
+  if (err instanceof multer.MulterError) {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return errorResponse(res, "Ukuran Gambar Maksimal 10MB", 413)
+    }
+    return errorResponse(res, "Upload Tidak Valid", 400)
   }
 
   // Data unik double dari MongoDB
