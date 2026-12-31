@@ -8,7 +8,7 @@ export const uploadImage = multer({
   storage : multer.memoryStorage(),
   limits : {fileSize : 10 * 1024 * 1024, files : 1},
   fileFilter : (_req, file, cb) => {
-    if(allowedTypes.includes(file.mimetype)) {
+    if(!allowedTypes.includes(file.mimetype)) {
       return cb(new AppError("File Harus Berupa JPG, PNG, WEBP atau GIF"))
     }
     cb(null, true)
