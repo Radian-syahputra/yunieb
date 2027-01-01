@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "text" : "Keren Om"
+        "text" : "Makasih Bro"
       }
   auth: inherit
 

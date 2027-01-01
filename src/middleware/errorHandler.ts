@@ -18,7 +18,7 @@ export const errorHandler = (err : any, _ : Request, res : Response, next : Next
   }
 
   // Data unik double dari MongoDB
-  if(err?.statusCode === 1000) {
+  if(err?.code === 11000) {
     const mesage = err.keyPattern?.email ? "Email Sudah Terdaftar" : "Data Sudah Ada"
     return errorResponse(res, mesage, 409)
   }
