@@ -6,6 +6,7 @@ import postRouter from "./modules/post/postRouter"
 import uploadRouter from "./modules/upload/uploadRouter"
 import commentRouter from "./modules/comment/commentRouter"
 import likesRouter from "./modules//like/likeRouter"
+import bookmarkRoter from "./modules/bookmark/bookmarkRouter"
 
 import {connectDB} from './config/db'
 import cookieParser from 'cookie-parser';
@@ -26,6 +27,7 @@ app.use("/api/posts", postRouter)
 app.use("/api/uploads", uploadRouter)
 app.use("/api/posts/:postId/comments", commentRouter)
 app.use("/api/posts/:postId/like", likesRouter)
+app.use("/api", bookmarkRoter)
 
 app.get('/', (_req: Request, res : Response) => {
     res.status(200).json({message: 'Server Berjalan'});

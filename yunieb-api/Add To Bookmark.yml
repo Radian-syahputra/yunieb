@@ -1,0 +1,16 @@
+info:
+  name: Add To Bookmark
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: http://localhost:3000/api/posts/6b348d8627eb5e2840dcec97/bookmark
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
