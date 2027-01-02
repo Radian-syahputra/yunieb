@@ -5,7 +5,9 @@ import { toSlug } from "../../util/slug";
 import { extractTeks } from "../../util/tiptap";
 import { PostInput } from "./postValidation";
 import { isValidObjectId } from "mongoose";
-
+import Comment from "../../models/Comment";
+import Like from "../../models/Like";
+import Bookmark from "../../models/Bookmark";
 
 
 const escapeRegex = (text : string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
@@ -97,6 +99,12 @@ export const deletePostService = async (id : string) => {
   if(!post) {
     throw new AppError("Blog Tidak Di Temukan", 404)
   }
+
+  await Promise.all([
+    Comment.deleteMany({post : id}),
+    Like.deleteMany({post : id}),
+    Bookmark.deleteMany({post : id})
+  ])
 }
 
 

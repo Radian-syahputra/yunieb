@@ -10,11 +10,11 @@ http:
     type: json
     data: |-
       {
-        "title": "Matematika Diskirt",
+        "title": "Matematika Cihuyy",
         "content": {
           "type": "doc",
           "content": [
-            { "type": "paragraph", "content": [{ "type": "text", "text": "Materi normalisasi." }] }
+            { "type": "paragraph", "content": [{ "type": "text", "text": "Materi normalisasi. Najya" }] }
           ]
         },
         "category": "6b334e9e906693e3c30347bd",
