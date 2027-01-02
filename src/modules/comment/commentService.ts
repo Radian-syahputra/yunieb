@@ -44,12 +44,12 @@ export const deleteCommentService = async (postId : string, commentId : string, 
 
   // Hanya Pemilik dan Admin yang bisa hapus
   if(!isAdmin && String(comment.user) !== userId) {
-    throw new AppError("Anda Tidak Bisa Menghapus Komentar Ini", 400)
+    throw new AppError("Anda Tidak Bisa Menghapus Komentar Ini", 403)
   }
 
   // Balesan ikut Di hapus
   await Comment.deleteMany({parent : comment._id})
-  await Comment.deleteOne()
+  await comment.deleteOne()
 }
 
 

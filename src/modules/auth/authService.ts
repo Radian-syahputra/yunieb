@@ -88,13 +88,13 @@ export const updateRoleService = async (userId : string, role : "USER" | "ADMIN"
     }
       
     // Admin Tidak Boleh Menurunkan Role Sendiri
-    if (user.id === adminId && user.role !== 'ADMIN') {
+    if (user.id === adminId && role !== 'ADMIN') {
       throw new AppError("Anda Tidak Bisa Mengubah Role Anda Sendiri", 403)
     }
 
     // Mengupdate Role
     user.role = role
-    user.save()
+    await user.save()
 
     return {
       id : user.id,
