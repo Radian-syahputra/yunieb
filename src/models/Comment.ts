@@ -20,7 +20,7 @@ const commentSchema = new Schema<CommentData>({
   },
   text : {
     type : String,
-    requried : true,
+   requried: true,
     trim : true,
     maxLength : 1000
   },
