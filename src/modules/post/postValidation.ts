@@ -2,7 +2,7 @@ import {z} from "zod"
 
 
 export const postSchema = z.object(({
-  title : z.string("Judul Wajib Diisi").trim().min(5, "Minimal 5 Karakter").max(150, "Minimal 150 Karakter"),
+  title : z.string("Judul Wajib Diisi").trim().min(5, "Minimal 5 Karakter").max(150, "Maksimal 150 Karakter"),
   content : z.looseObject({
     type : z.literal("doc"),
     content : z.array(z.unknown()).min(1)

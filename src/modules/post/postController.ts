@@ -9,7 +9,7 @@ export const createPostController = async (req : Request, res : Response) => {
 }
 
 export const getPostContorller = async (req : Request, res : Response) => {
-  const search = typeof req.query.search === "string" ? req.query?.search.trim().slice(1, 100) : ""
+  const search = typeof req.query.search === "string" ? req.query?.search.trim().slice(0, 100) : ""
 
   const posts = await getPostsService(req.user?.role === 'ADMIN', search)
   return successResponse(res, "Blog Berhasil Di Tampilkan", posts)
